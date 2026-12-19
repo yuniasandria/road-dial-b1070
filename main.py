@@ -29,7 +29,7 @@ def solve(data):
         dist = [inf] * n
         cnt = 0
         tot = 0
-        if maxw <= 32 and m:
+        if maxw <= 64 and m:
             # Dial circular buckets, width maxw+1 (edge weights are tiny)
             width = maxw + 1
             buckets = [[] for _ in range(width)]
@@ -61,12 +61,14 @@ def solve(data):
                 d += 1
         else:
             heap = []
+            pop = heappop
+            push = heappush
             for hub in hubs:
                 if dist[hub]:
                     dist[hub] = 0
                     heap.append(hub)
             while heap:
-                x = heappop(heap)
+                x = pop(heap)
                 u = x & 8191
                 d = x >> 13
                 if d != dist[u]:
@@ -78,7 +80,7 @@ def solve(data):
                     nd = d + (e & 1048575)
                     if nd < dist[v]:
                         dist[v] = nd
-                        heappush(heap, (nd << 13) | v)
+                        push(heap, (nd << 13) | v)
         out.append(f"{cnt} {tot}")
     return "\n".join(out) + "\n"
 
